@@ -1,6 +1,6 @@
 {
   "config": {
-    "DATA_ROOT": "c:\\Users\\USUARIO\\OneDrive\\Documentos\\UNAL\\8-Octavo\\IA-Est\\Speaking_Machine\\mls_spanish",
+    "DATA_ROOT": "d:\\Documentos Miguel Angel Citarella\\Deep Learning\\Speaking_Machine\\mls_spanish",
     "PARTITIONS": [
       "train"
     ],
@@ -24,7 +24,7 @@
     "MIN_ALIGN_SCORE": 0.25,
     "MIN_PHONEME_MS": 15.0,
     "MAX_PHONEME_MS": 600.0,
-    "FEATURE_DIR": "c:\\Users\\USUARIO\\OneDrive\\Documentos\\UNAL\\8-Octavo\\IA-Est\\Speaking_Machine\\mls_spanish_features_8882",
+    "FEATURE_DIR": "d:\\Documentos Miguel Angel Citarella\\Deep Learning\\Speaking_Machine\\mls_spanish_features_8882",
     "REUSE_CACHED_FEATURES": false,
     "LOSS_EPS": 1.0,
     "LAMBDA_D": 1.0,
@@ -37,7 +37,7 @@
     "LR": 0.002,
     "WEIGHT_DECAY": 0.0001,
     "GRAD_CLIP": 1.0,
-    "CKPT_PATH": "c:\\Users\\USUARIO\\OneDrive\\Documentos\\UNAL\\8-Octavo\\IA-Est\\Speaking_Machine\\fluency_dnn_stage1.pt"
+    "CKPT_PATH": "d:\\Documentos Miguel Angel Citarella\\Deep Learning\\Speaking_Machine\\fluency_dnn_stage1.pt"
   },
   "speakers": {
     "8882": {

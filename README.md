@@ -257,20 +257,20 @@ The network trains for **40 epochs**. After each one, it is scored on the 22 hid
 ![Training and validation loss over 40 epochs](images/training_loss.png)
 
 **Left plot: total loss.**
-- The **blue line** (training sentences) falls steadily from 1.93 to 0.72. The network keeps improving on the sentences it is studying.
-- The **orange line** (hidden validation sentences) falls from 1.76 to its lowest point of about **1.57, around epoch 10**, and then slowly rises to 1.76.
+- The **blue line** (training sentences) falls steadily from 1.99 to 0.73. The network keeps improving on the sentences it is studying.
+- The **orange line** (hidden validation sentences) falls from 1.78 to its lowest point, **1.575 at epoch 9**, and then slowly rises to 1.74. The plot's horizontal axis counts epochs from 0, so epoch 9 appears at the mark labeled 8.
 
-When the training line keeps falling while the validation line rises, it means the network stopped learning general rules and started **memorizing** the training sentences. This is called **overfitting**. That's why the version from around epoch 10 is the one kept. The main cause is the small amount of data: 128 sentences for 428,106 knobs.
+When the training line keeps falling while the validation line rises, it means the network stopped learning general rules and started **memorizing** the training sentences. This is called **overfitting**. That's why the version from epoch 9 is the one kept. The main cause is the small amount of data: 128 sentences for 428,106 knobs.
 
 **Right plot: the five penalties on the validation sentences.**
-- **Pitch (orange)** is the largest and barely improves: it stays around **3.3–3.5 semitones** of error. That's roughly the musical distance between "do" and "mi". The network learns a general melody, but not the exact pitch of each sound in unseen sentences. On the training sentences the same error drops below 1 semitone, another sign of memorization.
-- **Formants (purple)** improve slightly, then get worse after epoch 10.
+- **Pitch (orange)** is the largest and barely improves: it stays between about **3.2 and 3.6 semitones** of error (3.25 for the kept model). That's roughly the musical distance between "do" and "mi". The network learns a general melody, but not the exact pitch of each sound in unseen sentences. On the training sentences the same error drops to about 1 semitone, another sign of memorization.
+- **Formants (purple)** improve slightly, then get worse after about epoch 9.
 - **Duration (blue)** stays around 0.25, which means durations are typically off by about 25–30%.
 - **Gain (green)** and **coarticulation (red)** have small errors, but partly because their values are small numbers to begin with.
 
 ### Testing: the network speaks a new sentence
 
-The trained network was asked to say *"El perro que corre por el camino"* ("The dog running along the road"), a sentence that is not in the book. It predicted the control table and the synthesizer turned it into **1.70 seconds** of audio for its 23 phonemes.
+The trained network was asked to say *"El perro que corre por el camino"* ("The dog running along the road"), a sentence that is not in the book. It predicted the control table and the synthesizer turned it into **1.88 seconds** of audio for its 23 phonemes.
 
 🔊 [Listen to the result (`images/synthesis_test.wav`)](images/synthesis_test.wav)
 
@@ -279,20 +279,20 @@ The trained network was asked to say *"El perro que corre por el camino"* ("The 
 How to read the three panels (time runs left to right):
 
 - **Top, the sound wave.** Each vertical line is one vocal-cord pulse. The tall bursts are loud stressed vowels, the flat gaps are the silences of stops (p, k), and the separate blocks roughly match the words.
-- **Middle, the pitch.** The voice now rises and falls (between about 92 and 146 Hz) instead of staying fixed at 115 Hz like the rule-based version. It peaks on the stressed syllables *PE-rro*, *CO-rre* and *ca-MI-no*, as a Spanish speaker would. Note, though, that the line moves in **steps**: each sound holds one pitch and then jumps to the next.
-- **Bottom, the formants.** The three resonances glide smoothly from one sound to the next thanks to coarticulation. The dips in F2 (green) match the "o" sounds and the rise near 1.5 s matches the "i" of *camino*.
+- **Middle, the pitch.** The voice now rises and falls (between about 89 and 147 Hz) instead of staying fixed at 115 Hz like the rule-based version. It peaks on the stressed syllables *PE-rro*, *CO-rre* and *ca-MI-no*, as a Spanish speaker would. Note, though, that the line moves in **steps**: each sound holds one pitch and then jumps to the next.
+- **Bottom, the formants.** The three resonances glide smoothly from one sound to the next thanks to coarticulation. The dips in F2 (green) match the "o" sounds and the peak near 1.65 s matches the "i" of *camino*.
 
 ### What works and what doesn't yet
 
 **Improvements over the rule-based version:**
-- Each sound gets its own duration (between 48 and 114 ms in the test sentence) instead of a fixed value.
+- Each sound gets its own duration (between 56 and 131 ms in the test sentence) instead of a fixed value.
 - The pitch follows the stressed syllables.
 - Loudness varies, with stressed vowels louder.
 
 **Why it still sounds robotic:**
 - **Stepped pitch.** Real voices glide continuously; here each sound holds a single flat pitch.
 - **Buzzy voice source.** A perfect train of clicks has none of the tiny irregularities and breathiness of a real voice.
-- **Overfitting.** 150 sentences is too little data, and the network starts memorizing after about 10 epochs.
+- **Overfitting.** 150 sentences is too little data, and the network starts memorizing after epoch 9.
 - **No learned pauses.** During training the network sees the real pauses, but when speaking a new sentence it gets no pause information, so it says the whole sentence in one breath.
 
 Possible next steps: smoother pitch inside the synthesizer, more sentences from the same speaker, early stopping, and teaching the network to predict where pauses go.
@@ -306,7 +306,7 @@ Possible next steps: smoother pitch inside the synthesizer, more sentences from 
 3. Open `Agent Components/iteration2_stage1_fluency_dnn.ipynb` in Jupyter and choose **Run All**. The first cell installs the libraries it needs.
    - To check that everything works quickly (about 2 minutes), set `SMOKE_TEST = True` in the first code cell. This uses 4 sentences and 2 epochs.
    - The full run (`SMOKE_TEST = False`, 150 sentences, 40 epochs) takes about 40 minutes on a normal computer without a graphics card.
-4. At the end, the notebook plays the synthesized sentence. To hear a different one, change `TEST_SENTENCE` in section 7 of the notebook and run that cell again.
+4. Section 7 of the notebook plays the synthesized sentence. To hear a different one, change `TEST_SENTENCE` in that section and run the cell again. Section 8 plays 3 real recordings next to their synthesized versions.
 
 ## Credits
 

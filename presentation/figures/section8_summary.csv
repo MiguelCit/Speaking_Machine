@@ -1,0 +1,14 @@
+,P1,P2,P3
+"Speech length (s), real",8.86,10.85,9.69
+"Speech length (s), DNN",8.62,8.91,10.71
+Duration MAE (ms),15.93,27.72,18.22
+Duration r,0.73,0.48,0.82
+F0 MAE (st),2.59,6.52,4.52
+F0 r,0.71,0.24,0.71
+"F0 range p5-p95 (st), real",10.35,9.25,12.11
+"F0 range p5-p95 (st), DNN",7.32,7.27,9.9
+Gain MAE,0.2,0.27,0.18
+Vowel F1 MAE (Hz),93.5,122.77,81.27
+Vowel F2 MAE (Hz),265.56,175.79,195.24
+"Stressed/unstressed vowel duration, real",0.96,1.17,1.2
+"Stressed/unstressed vowel duration, DNN",1.05,1.07,1.23
