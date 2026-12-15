@@ -1,0 +1,47 @@
+{
+  "config": {
+    "DATA_ROOT": "c:\\Users\\USUARIO\\OneDrive\\Documentos\\UNAL\\8-Octavo\\IA-Est\\Speaking_Machine\\mls_spanish",
+    "PARTITIONS": [
+      "train"
+    ],
+    "SPEAKER_IDS": [
+      "8882"
+    ],
+    "BOOK_IDS": [
+      "10139"
+    ],
+    "MAX_SAMPLES": 150,
+    "RANDOM_SAMPLE": false,
+    "SEED": 42,
+    "VAL_RATIO": 0.15,
+    "TARGET_SR": 16000,
+    "HOP_MS": 10.0,
+    "WIN_MS": 25.0,
+    "SESEO": true,
+    "PAUSE_MIN_MS": 50.0,
+    "EXTRACT_FORMANTS": true,
+    "STRETCH_CTC_SPANS": true,
+    "MIN_ALIGN_SCORE": 0.25,
+    "MIN_PHONEME_MS": 15.0,
+    "MAX_PHONEME_MS": 600.0,
+    "FEATURE_DIR": "c:\\Users\\USUARIO\\OneDrive\\Documentos\\UNAL\\8-Octavo\\IA-Est\\Speaking_Machine\\mls_spanish_features_8882",
+    "REUSE_CACHED_FEATURES": false,
+    "LOSS_EPS": 1.0,
+    "LAMBDA_D": 1.0,
+    "LAMBDA_F0": 0.25,
+    "LAMBDA_G": 1.0,
+    "LAMBDA_C": 1.0,
+    "LAMBDA_F": 0.5,
+    "BATCH_SIZE": 8,
+    "EPOCHS": 40,
+    "LR": 0.002,
+    "WEIGHT_DECAY": 0.0001,
+    "GRAD_CLIP": 1.0,
+    "CKPT_PATH": "c:\\Users\\USUARIO\\OneDrive\\Documentos\\UNAL\\8-Octavo\\IA-Est\\Speaking_Machine\\fluency_dnn_stage1.pt"
+  },
+  "speakers": {
+    "8882": {
+      "f0_median_hz": 111.87168684176291
+    }
+  }
+}
